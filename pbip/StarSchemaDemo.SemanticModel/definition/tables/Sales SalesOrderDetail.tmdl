@@ -1,0 +1,137 @@
+table 'Sales SalesOrderDetail'
+	lineageTag: 9e43a981-5dce-4874-941d-a03e2cd431ba
+
+	measure 'Total Sales' = SUM('Sales SalesOrderDetail'[LineTotal])
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 08a8b57e-6b4a-44da-9dac-d726ffc4aaf8
+
+	measure 'Nb Orders' = DISTINCTCOUNT('Sales SalesOrderHeader'[SalesOrderID])
+		formatString: 0
+		lineageTag: 0db2440a-d0ba-46b7-82f9-1855419aea6f
+
+	measure 'Avg Order Value' = DIVIDE([Total Sales], [Nb Orders])
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 0807d404-3ce2-4dda-af43-a7c4fca8c1ab
+
+	measure 'Qty Sold' = SUM('Sales SalesOrderDetail'[OrderQty])
+		formatString: 0
+		lineageTag: e27599ce-e1c8-48a5-93da-b3cfba9eb90f
+
+	column SalesOrderID
+		dataType: int64
+		formatString: 0
+		lineageTag: a2ff17df-0617-4ae3-9526-8500a6d6b836
+		summarizeBy: none
+		sourceColumn: SalesOrderID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesOrderDetailID
+		dataType: int64
+		formatString: 0
+		lineageTag: 8f0ce207-64bb-428a-b48a-fbd0844ff792
+		summarizeBy: count
+		sourceColumn: SalesOrderDetailID
+
+		annotation SummarizationSetBy = Automatic
+
+	column CarrierTrackingNumber
+		dataType: string
+		lineageTag: 2faa43b5-0566-4565-9a63-61ddfc77db2f
+		summarizeBy: none
+		sourceColumn: CarrierTrackingNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column OrderQty
+		dataType: int64
+		formatString: 0
+		lineageTag: 7677ebe2-5409-474c-94c0-e62a2877aaf5
+		summarizeBy: sum
+		sourceColumn: OrderQty
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductID
+		dataType: int64
+		formatString: 0
+		lineageTag: e4f53b25-e446-4356-81df-8962568c4028
+		summarizeBy: none
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column SpecialOfferID
+		dataType: int64
+		formatString: 0
+		lineageTag: bfebf13b-2e3d-4f36-81be-f489884fb142
+		summarizeBy: count
+		sourceColumn: SpecialOfferID
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: 4e01cc44-afbf-4ab9-a90e-0f4aac649ba6
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column UnitPriceDiscount
+		dataType: decimal
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: a55375a0-cba2-4d63-8091-46ef589d536d
+		summarizeBy: sum
+		sourceColumn: UnitPriceDiscount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	column LineTotal
+		dataType: double
+		lineageTag: f8ac50be-d8d7-4144-9364-99743f4251ec
+		summarizeBy: sum
+		sourceColumn: LineTotal
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column rowguid
+		dataType: string
+		lineageTag: a4e4ae56-67d2-4135-89ae-d221cde7eecc
+		summarizeBy: none
+		sourceColumn: rowguid
+
+		annotation SummarizationSetBy = Automatic
+
+	column ModifiedDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d2449bfe-37da-41d8-ac3c-25fd15c1a445
+		summarizeBy: none
+		sourceColumn: ModifiedDate
+
+		variation Variation
+			isDefault
+			relationship: 8c30fd08-51ee-4f0f-aedb-763197bf040a
+			defaultHierarchy: LocalDateTable_f15d1583-1ccf-4b3c-b501-4181a94ee3d2.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Sales SalesOrderDetail' = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("localhost", "AdventureWorks2022"),
+				    Sales_SalesOrderDetail = Source{[Schema="Sales",Item="SalesOrderDetail"]}[Data]
+				in
+				    Sales_SalesOrderDetail
+
+	annotation PBI_ResultType = Table
+
