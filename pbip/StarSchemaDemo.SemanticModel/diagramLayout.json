@@ -1,0 +1,113 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 101.00000381469727
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 702.64732858509217,
+            "y": 504.41721133126896
+          },
+          "nodeIndex": "Production Product",
+          "nodeLineageTag": "1df933c3-f8d8-4d6b-af00-47f77e1451cc",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 854.78856467199546,
+            "y": 114.9633775083787
+          },
+          "nodeIndex": "Production ProductCategory",
+          "nodeLineageTag": "13d01bdc-95f9-4066-844c-57be77a18aff",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 966.77828406220146,
+            "y": 357.22711330611378
+          },
+          "nodeIndex": "Production ProductSubcategory",
+          "nodeLineageTag": "c5842d4c-642b-481b-ab7a-478129ba996a",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 49.999999999999986,
+            "y": 381.76239167182348
+          },
+          "nodeIndex": "Sales Customer",
+          "nodeLineageTag": "fdd8c07f-f7d4-4751-b1df-570ff4b4bf11",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 400.0513866478143,
+            "y": 547.62739631486158
+          },
+          "nodeIndex": "Sales SalesOrderDetail",
+          "nodeLineageTag": "9e43a981-5dce-4874-941d-a03e2cd431ba",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 279.35899658412109,
+            "y": 28.848594432899176
+          },
+          "nodeIndex": "Sales SalesOrderHeader",
+          "nodeLineageTag": "0ac0dc5c-88fc-43a5-9a93-77ad122e3c24",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 564.15583172031461,
+            "y": -50
+          },
+          "nodeIndex": "Sales SalesTerritory",
+          "nodeLineageTag": "4a08d143-40f4-47d2-8eeb-4b4206b8bad9",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 80,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

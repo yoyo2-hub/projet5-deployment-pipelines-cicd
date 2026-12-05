@@ -1,0 +1,106 @@
+relationship e5633192-6385-4740-86e7-7b7cdf7e940b
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Sales Customer'.ModifiedDate
+	toColumn: LocalDateTable_73010c8b-4130-4b71-88a5-70a30c55f167.Date
+
+relationship 8c30fd08-51ee-4f0f-aedb-763197bf040a
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Sales SalesOrderDetail'.ModifiedDate
+	toColumn: LocalDateTable_f15d1583-1ccf-4b3c-b501-4181a94ee3d2.Date
+
+relationship ac17235d-eebb-4a95-ace9-9b2cab615c8c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Sales SalesOrderHeader'.OrderDate
+	toColumn: LocalDateTable_09dd2cf2-1351-4124-86e0-b2738c588278.Date
+
+relationship 12d8fbe5-1ce7-4ff2-bd81-9ff04e7b3b44
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Sales SalesOrderHeader'.DueDate
+	toColumn: LocalDateTable_b378beeb-5a27-47b1-950a-33a2e37deea9.Date
+
+relationship 63a8b0cb-1858-441b-a5a1-312a4777a75d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Sales SalesOrderHeader'.ShipDate
+	toColumn: LocalDateTable_66e7dde1-3ac5-412e-8950-145526634f82.Date
+
+relationship 93c51605-d8af-45c8-8ccd-775011584bc0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Sales SalesOrderHeader'.ModifiedDate
+	toColumn: LocalDateTable_cf0bf446-c580-459f-9249-ef143e694407.Date
+
+relationship 1a806f00-eba0-4da3-8ca5-be0b7a9dcaa9
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Sales SalesTerritory'.ModifiedDate
+	toColumn: LocalDateTable_9f878a8a-86d5-4425-b305-cbbfa3e2319d.Date
+
+relationship 2aae1f6b-30f5-411e-b274-fb07c22586f7
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Production Product'.SellStartDate
+	toColumn: LocalDateTable_900e6f59-e1a7-4d3e-9423-ef0627d00543.Date
+
+relationship 5fc6a4d1-6244-4d44-9759-62215fe48203
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Production Product'.SellEndDate
+	toColumn: LocalDateTable_17ce31cf-5be1-41e7-8e88-da122319d8b8.Date
+
+relationship cede80e4-a597-4be1-a747-7239b017f9aa
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Production Product'.DiscontinuedDate
+	toColumn: LocalDateTable_f9832c45-722c-45e8-9924-915903a5146a.Date
+
+relationship 39a9becb-6aa5-423f-be6a-2b5deb6987ee
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Production Product'.ModifiedDate
+	toColumn: LocalDateTable_4b24a278-5212-49dd-a63f-716ce638ead4.Date
+
+relationship ad9735a4-9228-4a8f-a8b0-7089c62d0799
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Production ProductCategory'.ModifiedDate
+	toColumn: LocalDateTable_bfbb39d2-0eab-41dd-a50f-2e30a4727c98.Date
+
+relationship cb48ba1a-996b-4e50-a416-adee36c9935c
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Production ProductSubcategory'.ModifiedDate
+	toColumn: LocalDateTable_183b93c4-6dba-4693-bc2d-bba0560f3df6.Date
+
+relationship f6f5a9ff-6180-4800-aec9-482e3f6ab7a1
+	fromColumn: 'Sales Customer'.TerritoryID
+	toColumn: 'Sales SalesTerritory'.TerritoryID
+
+	annotation PBI_IsFromSource = FS
+
+relationship d9cd056a-5ebb-45f9-b6f2-ea48ce0ce813
+	fromColumn: 'Sales SalesOrderDetail'.SalesOrderID
+	toColumn: 'Sales SalesOrderHeader'.SalesOrderID
+
+	annotation PBI_IsFromSource = FS
+
+relationship 7ff0a2d3-c7b6-44d2-a254-21c81de4e289
+	fromColumn: 'Sales SalesOrderHeader'.CustomerID
+	toColumn: 'Sales Customer'.CustomerID
+
+	annotation PBI_IsFromSource = FS
+
+relationship 804cdd2a-6ef0-4a3b-a322-811bd8948a1b
+	isActive: false
+	fromColumn: 'Sales SalesOrderHeader'.TerritoryID
+	toColumn: 'Sales SalesTerritory'.TerritoryID
+
+	annotation PBI_IsFromSource = FS
+
+relationship 584b6f5f-e79c-42d3-b814-12c26c57dedb
+	fromColumn: 'Production Product'.ProductSubcategoryID
+	toColumn: 'Production ProductSubcategory'.ProductSubcategoryID
+
+	annotation PBI_IsFromSource = FS
+
+relationship f939d9bd-093b-4ae9-81fa-26c55e93c8dd
+	fromColumn: 'Production ProductSubcategory'.ProductCategoryID
+	toColumn: 'Production ProductCategory'.ProductCategoryID
+
+	annotation PBI_IsFromSource = FS
+
+relationship cfc00858-aa1d-79ef-a8d5-319fb509ee8b
+	fromColumn: 'Sales SalesOrderDetail'.ProductID
+	toColumn: 'Production Product'.ProductID
+

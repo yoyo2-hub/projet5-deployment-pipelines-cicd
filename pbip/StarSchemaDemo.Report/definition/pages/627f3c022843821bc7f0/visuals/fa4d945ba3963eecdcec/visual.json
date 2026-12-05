@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "fa4d945ba3963eecdcec",
+  "position": {
+    "x": 0,
+    "y": 500.67228945116733,
+    "z": 2,
+    "height": 218.86531510293887,
+    "width": 280.3764820926537,
+    "tabOrder": 2
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Sales SalesOrderDetail"
+                    }
+                  },
+                  "Property": "Nb Orders"
+                }
+              },
+              "queryRef": "Sales SalesOrderDetail.Nb Orders",
+              "nativeQueryRef": "Nb Orders"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "490dc2a62dbe3a695fff",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Sales SalesOrderDetail"
+              }
+            },
+            "Property": "Nb Orders"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}
